@@ -29,10 +29,10 @@ export const signinOutputSchema = z.object({
 export const insertSchema = createInsertSchema(
   users,
   {
-    uuid: schema => schema.uuid.length(21),
+    uuid: schema => schema.uuid.length(15),
     name: schema => schema.name.min(1).max(255),
-    department_uuid: schema => schema.department_uuid.length(21),
-    designation_uuid: schema => schema.designation_uuid.length(21),
+    department_uuid: schema => schema.department_uuid.length(15),
+    designation_uuid: schema => schema.designation_uuid.length(15),
     office: schema => schema.office.min(1).max(255),
     email: schema => schema.email.min(1),
     phone: schema => schema.phone.min(1).max(50).optional(),

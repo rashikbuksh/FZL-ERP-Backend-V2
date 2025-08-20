@@ -1,6 +1,6 @@
 import type { AppRouteHandler } from '@/lib/types';
 
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import * as HSCode from 'stoker/http-status-codes';
 
@@ -76,7 +76,8 @@ export const list: AppRouteHandler<ListRoute> = async (c: any) => {
     })
     .from(policy_and_notice)
     .leftJoin(users, eq(users.uuid, policy_and_notice.created_by))
-    .leftJoin(updatedByUser, eq(updatedByUser.uuid, policy_and_notice.updated_by));
+    .leftJoin(updatedByUser, eq(updatedByUser.uuid, policy_and_notice.updated_by))
+    .orderBy(desc(policy_and_notice.created_at));
 
   const data = await resultPromise;
 

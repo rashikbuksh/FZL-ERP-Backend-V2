@@ -1,7 +1,7 @@
 import type { AppRouteHandler } from '@/lib/types';
 import type { JWTPayload } from 'hono/utils/jwt/types';
 
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import * as HSCode from 'stoker/http-status-codes';
 
 import db from '@/db';
@@ -215,7 +215,8 @@ export const list: AppRouteHandler<ListRoute> = async (c: any) => {
     })
     .from(users)
     .leftJoin(department, eq(users.department_uuid, department.uuid))
-    .leftJoin(designation, eq(users.designation_uuid, designation.uuid));
+    .leftJoin(designation, eq(users.designation_uuid, designation.uuid))
+    .orderBy(desc(users.created_at));
 
   const data = await resultPromise;
 
